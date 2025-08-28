@@ -1,0 +1,18 @@
+# Eclipse
+.classpath
+.project
+.settings/
+.wtpmodules/
+
+# Maven
+target/
+
+# Tomcat server metadata
+.metadata
+tmp0/
+tmp1/
+
+# Other
+*.war
+*.ear
+.DS_Store
