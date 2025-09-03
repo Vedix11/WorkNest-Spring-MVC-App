@@ -34,7 +34,8 @@ public class TaskDaoImpl implements TaskDao {
     @Override
     public List<Task> findByUserId(int userId) {
         Session session = sessionFactory.getCurrentSession();
-        Query<Task> query = session.createQuery("from Task where assignedTo.id = :userId", Task.class);
+        // This is the corrected HQL query for a Many-to-Many relationship
+        Query<Task> query = session.createQuery("select t from Task t join t.assignedUsers u where u.id = :userId", Task.class);
         query.setParameter("userId", userId);
         return query.list();
     }

@@ -2,6 +2,7 @@ package com.worknest.model;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.util.Set;
 import java.util.List;
 
 @Entity
@@ -22,8 +23,10 @@ public class User implements Serializable {
     @Column(nullable = false)
     private Role role;
 
-    @OneToMany(mappedBy = "assignedTo", fetch = FetchType.LAZY)
-    private List<Task> tasks;
+    
+    
+    @ManyToMany(mappedBy = "assignedUsers") // 'mappedBy' points to the field in the Task class
+    private Set<Task> tasks; // Changed from List to Set
 
     public enum Role {
         ADMIN,
@@ -39,6 +42,12 @@ public class User implements Serializable {
     public void setPassword(String password) { this.password = password; }
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
-    public List<Task> getTasks() { return tasks; }
-    public void setTasks(List<Task> tasks) { this.tasks = tasks; }
+    
+    public Set<Task> getTasks() {
+        return tasks;
+    }
+
+    public void setTasks(Set<Task> tasks) {
+        this.tasks = tasks;
+    }
 }

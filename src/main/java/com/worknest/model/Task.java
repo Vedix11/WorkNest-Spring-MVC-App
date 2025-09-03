@@ -3,6 +3,7 @@ package com.worknest.model;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Set;
 
 @Entity
 @Table(name = "tasks")
@@ -33,9 +34,13 @@ public class Task implements Serializable {
     @Lob
     private String comments;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false) // Changed back from employee_id
-    private User assignedTo; // Changed back from Employee
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+        name = "task_assignments",
+        joinColumns = @JoinColumn(name = "task_id"),
+        inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private Set<User> assignedUsers; 
 
     public enum Status {
         PENDING,
@@ -58,6 +63,12 @@ public class Task implements Serializable {
     public void setDueDate(Date dueDate) { this.dueDate = dueDate; }
     public String getComments() { return comments; }
     public void setComments(String comments) { this.comments = comments; }
-    public User getAssignedTo() { return assignedTo; } // Changed back from Employee
-    public void setAssignedTo(User assignedTo) { this.assignedTo = assignedTo; } // Changed back from Employee
+    
+    // Correct getter and setter for the new relationship
+    public Set<User> getAssignedUsers() {
+        return assignedUsers;
+    }
+    public void setAssignedUsers(Set<User> assignedUsers) {
+        this.assignedUsers = assignedUsers;
+    }
 }

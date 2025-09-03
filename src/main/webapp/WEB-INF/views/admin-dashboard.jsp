@@ -5,35 +5,14 @@
 <html>
 <head>
     <title>Admin Dashboard - WorkNest</title>
-    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
     <style>
-        .info-box {
-            color: white;
-            border-radius: .25rem;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-        .info-box .icon {
-            display: inline-block;
-            text-align: center;
-            width: 50px;
-            font-size: 2.5rem;
-        }
-        .info-box .info-box-content {
-            display: inline-block;
-            padding: 0 10px;
-        }
-        .info-box .info-box-text {
-            display: block;
-        }
-        .info-box .info-box-number {
-            display: block;
-            font-weight: bold;
-            font-size: 24px;
-        }
+        .info-box { color: white; border-radius: .25rem; padding: 15px; margin-bottom: 20px; }
+        .info-box .icon { display: inline-block; text-align: center; width: 50px; font-size: 2.5rem; }
+        .info-box .info-box-content { display: inline-block; padding: 0 10px; }
+        .info-box .info-box-text { display: block; }
+        .info-box .info-box-number { display: block; font-weight: bold; font-size: 24px; }
     </style>
 </head>
 <body>
@@ -50,11 +29,9 @@
 
     <div class="container-fluid mt-4">
         <div class="row">
-            <!-- Main Content -->
             <main role="main" class="col-md-12">
                 <h2 class="mb-4">Dashboard</h2>
 
-                <!-- Info Boxes -->
                 <div class="row">
                     <div class="col-md-3">
                         <div class="info-box bg-warning">
@@ -94,13 +71,10 @@
                     </div>
                 </div>
 
-                <!-- Create Task and Task List -->
                 <div class="row">
                     <div class="col-md-4">
                         <div class="card">
-                            <div class="card-header">
-                                <h4>Create New Task</h4>
-                            </div>
+                            <div class="card-header"><h4>Create New Task</h4></div>
                             <div class="card-body">
                                 <form action="<c:url value='/admin/tasks/create'/>" method="post">
                                     <div class="form-group">
@@ -120,14 +94,13 @@
                                         <input type="date" class="form-control" id="dueDate" name="dueDate" required>
                                     </div>
                                     <div class="form-group">
-                                        <label for="userId">Assign To:</label>
-                                        <select class="form-control" id="userId" name="userId" required>
-                                            <option value="">-- Select User --</option>
-                                            <c:forEach var="user" items="${users}">
-                                                <option value="${user.id}">${user.username}</option>
-                                            </c:forEach>
-                                        </select>
-                                    </div>
+    <label for="userIds">Assign To:</label>
+    <select class="form-control" id="userIds" name="userIds" required multiple>
+        <c:forEach var="user" items="${users}">
+            <option value="${user.id}">${user.username}</option>
+        </c:forEach>
+    </select>
+</div>
                                     <button type="submit" class="btn btn-primary btn-block">Create Task</button>
                                 </form>
                             </div>
@@ -135,34 +108,28 @@
                     </div>
                     <div class="col-md-8">
                         <div class="card">
-                             <div class="card-header">
-                                <h4>All Tasks</h4>
-                            </div>
+                             <div class="card-header"><h4>All Tasks</h4></div>
                             <div class="card-body">
                                 <table class="table table-striped">
                                     <thead>
                                         <tr>
-                                            <th>Title</th>
-                                            <th>Assigned To</th>
-                                            <th>Due Date</th>
-                                            <th>Status</th>
-                                            <th>Comments</th>
+                                            <th>Title</th><th>Assigned To</th><th>Due Date</th><th>Status</th><th>Comments</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <c:forEach var="task" items="${pendingTasks}">
                                             <tr>
                                                 <td>${task.title}</td>
-                                                <td>${task.assignedTo.username}</td>
+                                                <td><c:forEach var="user" items="${task.assignedUsers}"><span class="badge badge-secondary">${user.username}</span> </c:forEach></td>
                                                 <td><fmt:formatDate value="${task.dueDate}" pattern="yyyy-MM-dd"/></td>
                                                 <td><span class="badge badge-warning">${task.status}</span></td>
                                                 <td>${task.comments}</td>
                                             </tr>
                                         </c:forEach>
-                                         <c:forEach var="task" items="${inProgressTasks}">
+                                        <c:forEach var="task" items="${inProgressTasks}">
                                             <tr>
                                                 <td>${task.title}</td>
-                                                <td>${task.assignedTo.username}</td>
+                                                <td><c:forEach var="user" items="${task.assignedUsers}"><span class="badge badge-secondary">${user.username}</span> </c:forEach></td>
                                                 <td><fmt:formatDate value="${task.dueDate}" pattern="yyyy-MM-dd"/></td>
                                                 <td><span class="badge badge-info">${task.status}</span></td>
                                                 <td>${task.comments}</td>
@@ -171,7 +138,7 @@
                                         <c:forEach var="task" items="${completedTasks}">
                                             <tr>
                                                 <td>${task.title}</td>
-                                                <td>${task.assignedTo.username}</td>
+                                                <td><c:forEach var="user" items="${task.assignedUsers}"><span class="badge badge-secondary">${user.username}</span> </c:forEach></td>
                                                 <td><fmt:formatDate value="${task.dueDate}" pattern="yyyy-MM-dd"/></td>
                                                 <td><span class="badge badge-success">${task.status}</span></td>
                                                 <td>${task.comments}</td>
@@ -180,7 +147,7 @@
                                         <c:forEach var="task" items="${delayedTasks}">
                                             <tr>
                                                 <td>${task.title}</td>
-                                                <td>${task.assignedTo.username}</td>
+                                                <td><c:forEach var="user" items="${task.assignedUsers}"><span class="badge badge-secondary">${user.username}</span> </c:forEach></td>
                                                 <td><fmt:formatDate value="${task.dueDate}" pattern="yyyy-MM-dd"/></td>
                                                 <td><span class="badge badge-danger">DELAYED</span></td>
                                                 <td>${task.comments}</td>

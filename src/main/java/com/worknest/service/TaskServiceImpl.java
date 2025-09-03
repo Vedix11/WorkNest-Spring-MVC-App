@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class TaskServiceImpl implements TaskService {
@@ -19,19 +20,21 @@ public class TaskServiceImpl implements TaskService {
 
     @Autowired
     private UserDao userDao;
-
+    
     @Override
     @Transactional
-    public void createTask(String title, String description, Date startDate, Date dueDate, User assignedTo) {
+    public void createTaskForMultipleUsers(String title, String description, Date startDate, Date dueDate, Set<User> assignedUsers) {
         Task task = new Task();
         task.setTitle(title);
         task.setDescription(description);
         task.setStartDate(startDate);
         task.setDueDate(dueDate);
-        task.setAssignedTo(assignedTo);
-        task.setStatus(Task.Status.PENDING); // Default status
+        task.setAssignedUsers(assignedUsers);
+        task.setStatus(Task.Status.PENDING);
         taskDao.save(task);
     }
+
+    // The old createTask method has been removed.
 
     @Override
     @Transactional
